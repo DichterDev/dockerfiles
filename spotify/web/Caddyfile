@@ -1,0 +1,10 @@
+:80 { # Caddy will listen on port 80 inside the container
+    root * /usr/share/caddy # Serve files from this directory
+
+    file_server
+
+    # Handle history mode for SPAs
+    handle_errors {
+        rewrite * /index.html
+    }
+}
